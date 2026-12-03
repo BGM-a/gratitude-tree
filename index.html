@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="gratitude-data-url" content="https://script.google.com/macros/s/AKfycbyNvxrZL5B9Xk_5rX0kVvxJ7n3TDmiAokQUL-32287Biav4Ym7-GCa6y1NIySYKiZVW/exec">
+  <title>본그룹 연말 감사 릴레이 · 감사 트리</title>
+  <style>
+    html { background: #FCF6E9; }
+    body { margin: 0; padding: 20px; font-family: Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', Arial, sans-serif; }
+    [hidden] { display: none !important; }
+    #gratitude-tree-light { transition: clip-path .8s ease; }
+    #gratitude-meter { transition: width .8s ease; }
+    #gratitude-star { transition: color .3s ease, text-shadow .3s ease; }
+    #gratitude-star[data-lit="true"] { color: #BC721B !important; text-shadow: 0 0 6px #FFDE82, 0 0 18px #F3BF55; }
+    #gratitude-star[data-ring="true"] { animation: gratitude-ring .9s ease both; }
+    @keyframes gratitude-ring {
+      0%, 100% { transform: scale(1) rotate(0); }
+      20% { transform: scale(1.22) rotate(-17deg); }
+      43% { transform: scale(1.18) rotate(14deg); }
+      62% { transform: scale(1.11) rotate(-7deg); }
+      80% { transform: scale(1.04) rotate(4deg); }
+    }
+    #demo { max-width: 824px; margin: 10px auto 0; color: #52564E; font-size: 13px; }
+    #demo button { margin: 3px 0 3px 3px; border: 1px solid #DED1C5; border-radius: 6px; padding: 6px 10px; background: #FFFDFA; color: #6C2C39; font: inherit; font-weight: 700; cursor: pointer; }
+    #demo button[aria-pressed="true"] { border-color: #813D49; background: #813D49; color: white; }
+    #demo button:focus-visible { outline: 2px solid #31594A; outline-offset: 2px; }
+    @media (max-width: 480px) { body { padding: 10px; } }
+    @media (prefers-reduced-motion: reduce) {
+      #gratitude-tree-light, #gratitude-meter, #gratitude-star { transition: none; animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main aria-labelledby="gratitude-title">
+    <div id="gratitude-event" style="box-sizing:border-box;max-width:872px;margin:0 auto;padding:29px 24px 28px;background:#FFFDFA;border:1px solid #E8DCD4;border-radius:12px;font-family:Pretendard,'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;color:#42443E;line-height:1.6;word-break:keep-all;">
+  <h2 id="gratitude-title" style="margin:0 0 6px;text-align:center;font-size:25px;line-height:1.4;letter-spacing:-.5px;color:#6C2C39;">함께 채우는 감사 트리</h2>
+  <p style="margin:0;text-align:center;font-size:15px;">감사카드와 감사일기가 모일 때마다 트리에 불이 켜져요.</p>
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 32px;max-width:610px;margin:14px auto 0;">
+    <div aria-hidden="true" style="position:relative;flex:0 1 210px;width:210px;max-width:100%;height:218px;">
+      <div style="position:absolute;inset:auto 15% 7px;height:20px;border-radius:50%;background:#EEE8DD;"></div>
+      <div style="position:absolute;inset:auto 44% 16px;width:12%;height:33px;border-radius:3px;background:#805B46;"></div>
+      <div id="gratitude-star" style="position:absolute;z-index:2;top:0;left:50%;width:36px;margin-left:-18px;font:32px/1 Georgia,serif;text-align:center;color:#9C8054;">★</div>
+      <span style="position:absolute;top:143px;left:0.5%;width:99%;height:59px;background:#B5C6AE;clip-path:polygon(50% 0, 77% 48%, 98% 87%, 100% 95%, 88% 100%, 66% 94%, 50% 100%, 34% 94%, 12% 100%, 0 95%, 2% 87%, 23% 48%);"></span>
+<span style="position:absolute;top:112px;left:7%;width:86%;height:66px;background:#C3D0BD;clip-path:polygon(50% 0, 77% 48%, 98% 87%, 100% 95%, 88% 100%, 66% 94%, 50% 100%, 34% 94%, 12% 100%, 0 95%, 2% 87%, 23% 48%);"></span>
+<span style="position:absolute;top:80px;left:14%;width:72%;height:68px;background:#BAC9B3;clip-path:polygon(50% 0, 77% 48%, 98% 87%, 100% 95%, 88% 100%, 66% 94%, 50% 100%, 34% 94%, 12% 100%, 0 95%, 2% 87%, 23% 48%);"></span>
+<span style="position:absolute;top:52px;left:21.5%;width:57%;height:68px;background:#C8D5BE;clip-path:polygon(50% 0, 77% 48%, 98% 87%, 100% 95%, 88% 100%, 66% 94%, 50% 100%, 34% 94%, 12% 100%, 0 95%, 2% 87%, 23% 48%);"></span>
+<span style="position:absolute;top:28px;left:30%;width:40%;height:56px;background:#D0DBC6;clip-path:polygon(50% 0, 77% 48%, 98% 87%, 100% 95%, 88% 100%, 66% 94%, 50% 100%, 34% 94%, 12% 100%, 0 95%, 2% 87%, 23% 48%);"></span>
+<div id="gratitude-tree-light" style="position:absolute;inset:0;clip-path:inset(43.1% 0 0 0);"><span style="position:absolute;top:143px;left:0.5%;width:99%;height:59px;background:#3F6B56;clip-path:polygon(50% 0, 77% 48%, 98% 87%, 100% 95%, 88% 100%, 66% 94%, 50% 100%, 34% 94%, 12% 100%, 0 95%, 2% 87%, 23% 48%);"></span>
+<span style="position:absolute;top:112px;left:7%;width:86%;height:66px;background:#507C62;clip-path:polygon(50% 0, 77% 48%, 98% 87%, 100% 95%, 88% 100%, 66% 94%, 50% 100%, 34% 94%, 12% 100%, 0 95%, 2% 87%, 23% 48%);"></span>
+<span style="position:absolute;top:80px;left:14%;width:72%;height:68px;background:#3F7057;clip-path:polygon(50% 0, 77% 48%, 98% 87%, 100% 95%, 88% 100%, 66% 94%, 50% 100%, 34% 94%, 12% 100%, 0 95%, 2% 87%, 23% 48%);"></span>
+<span style="position:absolute;top:52px;left:21.5%;width:57%;height:68px;background:#578668;clip-path:polygon(50% 0, 77% 48%, 98% 87%, 100% 95%, 88% 100%, 66% 94%, 50% 100%, 34% 94%, 12% 100%, 0 95%, 2% 87%, 23% 48%);"></span>
+<span style="position:absolute;top:28px;left:30%;width:40%;height:56px;background:#679572;clip-path:polygon(50% 0, 77% 48%, 98% 87%, 100% 95%, 88% 100%, 66% 94%, 50% 100%, 34% 94%, 12% 100%, 0 95%, 2% 87%, 23% 48%);"></span>
+<span style="position:absolute;left:50%;top:22%;width:7px;aspect-ratio:1;border-radius:50%;background:#FFD298;box-shadow:0 0 5px #F6CF72;transform:translate(-50%,-50%);"></span>
+<span style="position:absolute;left:44%;top:31%;width:5px;aspect-ratio:1;border-radius:50%;background:#FFF0AB;box-shadow:0 0 5px #F6CF72;transform:translate(-50%,-50%);"></span>
+<span style="position:absolute;left:56%;top:33%;width:5px;aspect-ratio:1;border-radius:50%;background:#FFF0AB;box-shadow:0 0 5px #F6CF72;transform:translate(-50%,-50%);"></span>
+<span style="position:absolute;left:36%;top:43%;width:7px;aspect-ratio:1;border-radius:50%;background:#FFF0AB;box-shadow:0 0 5px #F6CF72;transform:translate(-50%,-50%);"></span>
+<span style="position:absolute;left:50%;top:45%;width:5px;aspect-ratio:1;border-radius:50%;background:#FFD298;box-shadow:0 0 5px #F6CF72;transform:translate(-50%,-50%);"></span>
+<span style="position:absolute;left:64%;top:46%;width:5px;aspect-ratio:1;border-radius:50%;background:#FFF0AB;box-shadow:0 0 5px #F6CF72;transform:translate(-50%,-50%);"></span>
+<span style="position:absolute;left:28%;top:55%;width:7px;aspect-ratio:1;border-radius:50%;background:#FFF0AB;box-shadow:0 0 5px #F6CF72;transform:translate(-50%,-50%);"></span>
+<span style="position:absolute;left:41%;top:58%;width:5px;aspect-ratio:1;border-radius:50%;background:#FFF0AB;box-shadow:0 0 5px #F6CF72;transform:translate(-50%,-50%);"></span>
+<span style="position:absolute;left:58%;top:58%;width:5px;aspect-ratio:1;border-radius:50%;background:#FFD298;box-shadow:0 0 5px #F6CF72;transform:translate(-50%,-50%);"></span>
+<span style="position:absolute;left:72%;top:61%;width:7px;aspect-ratio:1;border-radius:50%;background:#FFF0AB;box-shadow:0 0 5px #F6CF72;transform:translate(-50%,-50%);"></span>
+<span style="position:absolute;left:18%;top:72%;width:5px;aspect-ratio:1;border-radius:50%;background:#FFF0AB;box-shadow:0 0 5px #F6CF72;transform:translate(-50%,-50%);"></span>
+<span style="position:absolute;left:32%;top:73%;width:5px;aspect-ratio:1;border-radius:50%;background:#FFF0AB;box-shadow:0 0 5px #F6CF72;transform:translate(-50%,-50%);"></span>
+<span style="position:absolute;left:47%;top:74%;width:7px;aspect-ratio:1;border-radius:50%;background:#FFD298;box-shadow:0 0 5px #F6CF72;transform:translate(-50%,-50%);"></span>
+<span style="position:absolute;left:62%;top:74%;width:5px;aspect-ratio:1;border-radius:50%;background:#FFF0AB;box-shadow:0 0 5px #F6CF72;transform:translate(-50%,-50%);"></span>
+<span style="position:absolute;left:80%;top:75%;width:5px;aspect-ratio:1;border-radius:50%;background:#FFF0AB;box-shadow:0 0 5px #F6CF72;transform:translate(-50%,-50%);"></span>
+<span style="position:absolute;left:23%;top:82%;width:7px;aspect-ratio:1;border-radius:50%;background:#FFF0AB;box-shadow:0 0 5px #F6CF72;transform:translate(-50%,-50%);"></span>
+<span style="position:absolute;left:42%;top:86%;width:5px;aspect-ratio:1;border-radius:50%;background:#FFD298;box-shadow:0 0 5px #F6CF72;transform:translate(-50%,-50%);"></span>
+<span style="position:absolute;left:59%;top:85%;width:5px;aspect-ratio:1;border-radius:50%;background:#FFF0AB;box-shadow:0 0 5px #F6CF72;transform:translate(-50%,-50%);"></span>
+<span style="position:absolute;left:76%;top:87%;width:7px;aspect-ratio:1;border-radius:50%;background:#FFF0AB;box-shadow:0 0 5px #F6CF72;transform:translate(-50%,-50%);"></span></div>
+    </div>
+    <div style="box-sizing:border-box;flex:1 1 215px;max-width:320px;padding:4px 5px 8px;">
+      <p style="margin:0 0 2px;color:#813D49;font-size:14px;font-weight:700;">지금까지 모인 감사</p>
+      <p style="margin:0 0 9px;font-size:15px;font-weight:700;color:#5C6058;line-height:1.25;"><span id="gratitude-total" style="font-size:34px;font-weight:800;letter-spacing:-1px;color:#31594A;">1,248</span> / <span id="gratitude-goal">2,026</span>건</p>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div id="gratitude-progress" role="progressbar" aria-label="감사나눔 달성률" aria-valuemin="0" aria-valuemax="2026" aria-valuenow="1248" style="flex:1;min-width:0;height:8px;background:#ECE9E0;border-radius:20px;overflow:hidden;"><div id="gratitude-meter" style="width:61.6%;height:100%;background:#528469;border-radius:20px;"></div></div>
+        <span id="gratitude-percent" aria-hidden="true" style="font-size:13px;font-weight:700;color:#31594A;">61.6%</span>
+      </div>
+      <p id="gratitude-breakdown" style="margin:12px 0 0;font-size:14px;color:#555C54;">감사카드 816건 · 감사일기 432건</p>
+      <p id="gratitude-status" aria-live="polite" style="margin:8px 0 0;font-size:14px;font-weight:700;color:#813D49;">별을 밝히기까지 778건 남았어요.</p>
+      <p id="gratitude-sample" style="margin:5px 0 0;font-size:12px;color:#696C63;">미리보기 예시 집계</p>
+    </div>
+  </div>
+</div>
+    <div id="demo" aria-label="시안 진행 단계">
+      시안 확인
+      <button type="button" data-stage="0" aria-pressed="false">시작</button>
+      <button type="button" data-stage="1248" aria-pressed="true">진행 중</button>
+      <button type="button" data-stage="2026" aria-pressed="false">목표 달성</button>
+    </div>
+  </main>
+  <script>
+    const node = id => document.getElementById(id);
+    const sampleLabel = node('gratitude-sample');
+    const progress = node('gratitude-progress');
+    const star = node('gratitude-star');
+    const treeLight = node('gratitude-tree-light');
+    const statusLine = node('gratitude-status');
+    const presets = [...document.querySelectorAll('[data-stage]')];
+    const endpoint = location.protocol === 'file:' ? '' : document.querySelector('meta[name="gratitude-data-url"]').content.trim();
+    const number = new Intl.NumberFormat('ko-KR');
+    const percent = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 1 });
+    let previousComplete = endpoint ? null : false;
+    let lastConfirmed = null;
+
+    function render({ total, goal, cardCount, diaryCount }) {
+      const progressValue = Math.min(total, goal);
+      const ratio = progressValue / goal;
+      const isComplete = total >= goal;
+      node('gratitude-total').textContent = number.format(total);
+      node('gratitude-goal').textContent = number.format(goal);
+      node('gratitude-meter').style.width = `${ratio * 100}%`;
+      node('gratitude-percent').textContent = `${percent.format(ratio * 100)}%`;
+      node('gratitude-breakdown').textContent = `감사카드 ${number.format(cardCount)}건 · 감사일기 ${number.format(diaryCount)}건`;
+      progress.setAttribute('aria-valuemax', goal);
+      progress.setAttribute('aria-valuenow', progressValue);
+      treeLight.style.clipPath = `inset(${(ratio === 0 ? 100 : 93 - 81 * ratio)}% 0 0 0)`;
+      star.dataset.lit = String(isComplete);
+      if (!isComplete || previousComplete === null) star.dataset.ring = 'false';
+      if (isComplete && previousComplete === false) star.dataset.ring = 'true';
+      previousComplete = isComplete;
+      const status = isComplete ? '목표 달성! 모두의 감사로 별이 켜졌어요.' : `별을 밝히기까지 ${number.format(goal - total)}건 남았어요.`;
+      if (statusLine.textContent !== status) statusLine.textContent = status;
+    }
+
+    async function refresh() {
+      try {
+        const response = await fetch(endpoint, { cache: 'no-store' });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const summary = await response.json();
+        const { total, goal, cardCount, diaryCount } = summary;
+        if (![total, goal, cardCount, diaryCount].every(value => Number.isSafeInteger(value) && value >= 0)
+            || goal === 0 || cardCount + diaryCount !== total) throw new Error('집계 응답 형식');
+        render(summary);
+        lastConfirmed = new Date();
+        sampleLabel.hidden = true;
+      } catch (error) {
+        sampleLabel.hidden = false;
+        sampleLabel.textContent = lastConfirmed
+          ? `마지막 확인 ${lastConfirmed.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })} · 연결 다시 확인 중`
+          : '집계에 연결하지 못했어요. 잠시 후 다시 확인합니다.';
+      } finally {
+        setTimeout(refresh, 60000);
+      }
+    }
+
+    if (endpoint) {
+      node('demo').hidden = true;
+      render({ total: 0, goal: 2026, cardCount: 0, diaryCount: 0 });
+      previousComplete = null;
+      node('gratitude-total').textContent = '—';
+      node('gratitude-breakdown').textContent = '';
+      statusLine.textContent = '';
+      sampleLabel.textContent = '최신 집계를 확인하고 있어요.';
+      refresh();
+    } else {
+      presets.forEach(button => button.addEventListener('click', () => {
+        const total = Number(button.dataset.stage);
+        const cardCount = Math.round(total * 816 / 1248);
+        presets.forEach(preset => preset.setAttribute('aria-pressed', String(preset === button)));
+        render({ total, goal: 2026, cardCount, diaryCount: total - cardCount });
+      }));
+    }
+  </script>
+</body>
+</html>
