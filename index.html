@@ -9,17 +9,111 @@
     html { background: #FCF6E9; }
     body { margin: 0; padding: 20px; font-family: Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', Arial, sans-serif; }
     [hidden] { display: none !important; }
-    #gratitude-tree-light { transition: clip-path .8s ease; }
-    #gratitude-meter { transition: width .8s ease; }
-    #gratitude-star { transition: color .3s ease, text-shadow .3s ease; }
-    #gratitude-star[data-lit="true"] { color: #BC721B !important; text-shadow: 0 0 6px #FFDE82, 0 0 18px #F3BF55; }
-    #gratitude-star[data-ring="true"] { animation: gratitude-ring .9s ease both; }
+    #gratitude-tree-art {
+      --light-line: 43.1%;
+      --light-strength: .71;
+      isolation: isolate;
+    }
+    #gratitude-tree-art::before {
+      position: absolute;
+      z-index: -1;
+      inset: -3% -12% -4%;
+      content: "";
+      pointer-events: none;
+      background: radial-gradient(ellipse at 50% 63%, #FFDEA480 0%, #FFDEA43D 40%, transparent 69%);
+      opacity: var(--light-strength);
+      clip-path: inset(max(0%, calc(var(--light-line) - 12%)) 0 0);
+      transition: opacity 1.05s ease, clip-path 1.05s cubic-bezier(.22,.74,.24,1);
+    }
+    #gratitude-tree-light { transition: clip-path 1.05s cubic-bezier(.22,.74,.24,1); }
+    #gratitude-tree-light > span:not(.gratitude-bulb) {
+      background-image: linear-gradient(135deg, #FFE2A339, transparent 68%);
+    }
+    #gratitude-tree-light .gratitude-bulb {
+      background: radial-gradient(circle at 47% 40%, #FFFFEC 0 31%, #FFF0A9 55%, #E3AC59 83%);
+      box-shadow: 0 0 5px 1px #FFD775D9, 0 0 11px 3px #FFCB6270;
+      transform: translate(-50%, -50%);
+      animation: gratitude-twinkle 4.8s ease-in-out infinite;
+      animation-delay: var(--lamp-delay, 0s);
+    }
+    #gratitude-tree-light .gratitude-bulb:nth-of-type(3n) { --lamp-delay: -1.6s; }
+    #gratitude-tree-light .gratitude-bulb:nth-of-type(3n + 1) { --lamp-delay: -3.2s; }
+    #gratitude-tree-light::after {
+      position: absolute;
+      top: calc(var(--light-line) + 6%);
+      left: 6%;
+      width: 88%;
+      height: 36px;
+      content: "";
+      pointer-events: none;
+      transform: translateY(-50%);
+      background: radial-gradient(ellipse, #FFF4BE78, #FFD67529 44%, transparent 70%);
+      opacity: var(--light-strength);
+      transition: top 1.05s cubic-bezier(.22,.74,.24,1), opacity 1.05s ease;
+    }
+    @keyframes gratitude-twinkle {
+      0%, 100% { opacity: .82; transform: translate(-50%, -50%) scale(.94); }
+      52% { opacity: 1; transform: translate(-50%, -50%) scale(1.14); }
+    }
+    #gratitude-meter { transition: width 1.05s cubic-bezier(.22,.74,.24,1); }
+    #gratitude-star { transition: color .3s ease, text-shadow .45s ease; }
+    #gratitude-star::before, #gratitude-star::after {
+      position: absolute;
+      z-index: -1;
+      inset: -40%;
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+      opacity: 0;
+    }
+    #gratitude-star::before {
+      background: radial-gradient(circle, #FFE280AB, #FFD06045 43%, transparent 68%);
+      transition: opacity .6s ease;
+    }
+    #gratitude-star::after { inset: -18%; border: 1px solid #E6AD51; }
+    #gratitude-star[data-lit="true"] {
+      color: #BA741C !important;
+      text-shadow: 0 0 3px #FFF1B7, 0 0 10px #FFD469, 0 0 20px #EFB84E;
+    }
+    #gratitude-star[data-lit="true"]::before { opacity: 1; }
+    #gratitude-star[data-ring="true"] { animation: gratitude-ring 1.3s .62s cubic-bezier(.25,.7,.25,1) both; }
+    #gratitude-star[data-ring="true"]::after { animation: gratitude-wave 1.32s .85s ease-out both; }
     @keyframes gratitude-ring {
       0%, 100% { transform: scale(1) rotate(0); }
-      20% { transform: scale(1.22) rotate(-17deg); }
-      43% { transform: scale(1.18) rotate(14deg); }
-      62% { transform: scale(1.11) rotate(-7deg); }
-      80% { transform: scale(1.04) rotate(4deg); }
+      20% { transform: scale(1.23) rotate(-15deg); }
+      43% { transform: scale(1.16) rotate(11deg); }
+      64% { transform: scale(1.09) rotate(-5deg); }
+      82% { transform: scale(1.03) rotate(3deg); }
+    }
+    @keyframes gratitude-wave {
+      0% { opacity: 0; transform: scale(.65); }
+      18% { opacity: .68; }
+      100% { opacity: 0; transform: scale(2.1); }
+    }
+    #gratitude-sparks {
+      position: absolute;
+      z-index: 3;
+      top: 18px;
+      left: 50%;
+      pointer-events: none;
+    }
+    #gratitude-sparks span {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      background: #D99632;
+      clip-path: polygon(50% 0, 59% 40%, 100% 50%, 59% 59%, 50% 100%, 40% 59%, 0 50%, 40% 40%);
+      opacity: 0;
+    }
+    #gratitude-star[data-ring="true"] + #gratitude-sparks span {
+      animation: gratitude-spark 1.18s cubic-bezier(.21,.67,.23,1) both;
+      animation-delay: var(--spark-delay);
+    }
+    @keyframes gratitude-spark {
+      0% { opacity: 0; transform: translate(calc(var(--spark-x) * .56), calc(var(--spark-y) * .56)) scale(.5); }
+      26% { opacity: .9; }
+      49% { transform: translate(var(--spark-x), var(--spark-y)) scale(1.04); }
+      100% { opacity: 0; transform: translate(calc(var(--spark-x) * 1.32), calc(var(--spark-y) * 1.32)) scale(.45); }
     }
     #demo { max-width: 824px; margin: 10px auto 0; color: #52564E; font-size: 13px; }
     #demo button { margin: 3px 0 3px 3px; border: 1px solid #DED1C5; border-radius: 6px; padding: 6px 10px; background: #FFFDFA; color: #6C2C39; font: inherit; font-weight: 700; cursor: pointer; }
@@ -27,7 +121,12 @@
     #demo button:focus-visible { outline: 2px solid #31594A; outline-offset: 2px; }
     @media (max-width: 480px) { body { padding: 10px; } }
     @media (prefers-reduced-motion: reduce) {
-      #gratitude-tree-light, #gratitude-meter, #gratitude-star { transition: none; animation: none; }
+      #gratitude-tree-art::before, #gratitude-tree-light, #gratitude-tree-light::after,
+      #gratitude-tree-light .gratitude-bulb, #gratitude-meter, #gratitude-star,
+      #gratitude-star::before, #gratitude-star::after, #gratitude-sparks span {
+        transition: none !important;
+        animation: none !important;
+      }
     }
   </style>
 </head>
@@ -52,35 +151,43 @@
       <div style="position:absolute;inset:auto 15% 8px;height:23px;border-radius:50%;background:#EEE8DD;"></div>
       <div style="position:absolute;inset:auto 44% 18px;width:12%;height:38px;border-radius:3px;background:#805B46;"></div>
       <div id="gratitude-star" style="position:absolute;z-index:2;top:0;left:50%;width:40px;margin-left:-20px;font:36px/1 Georgia,serif;text-align:center;color:#9C8054;">★</div>
+      <div id="gratitude-sparks">
+        <span style="--spark-x:-42px;--spark-y:-5px;--spark-delay:.76s;"></span>
+        <span style="--spark-x:-28px;--spark-y:-28px;--spark-delay:.83s;"></span>
+        <span style="--spark-x:24px;--spark-y:-27px;--spark-delay:.9s;"></span>
+        <span style="--spark-x:39px;--spark-y:-5px;--spark-delay:.78s;"></span>
+        <span style="--spark-x:31px;--spark-y:18px;--spark-delay:.94s;"></span>
+        <span style="--spark-x:-33px;--spark-y:19px;--spark-delay:.96s;"></span>
+      </div>
       <span style="position:absolute;top:163px;left:0.5%;width:99%;height:67px;background:#B5C6AE;clip-path:polygon(50% 0, 77% 48%, 98% 87%, 100% 95%, 88% 100%, 66% 94%, 50% 100%, 34% 94%, 12% 100%, 0 95%, 2% 87%, 23% 48%);"></span>
 <span style="position:absolute;top:128px;left:7%;width:86%;height:75px;background:#C3D0BD;clip-path:polygon(50% 0, 77% 48%, 98% 87%, 100% 95%, 88% 100%, 66% 94%, 50% 100%, 34% 94%, 12% 100%, 0 95%, 2% 87%, 23% 48%);"></span>
 <span style="position:absolute;top:91px;left:14%;width:72%;height:78px;background:#BAC9B3;clip-path:polygon(50% 0, 77% 48%, 98% 87%, 100% 95%, 88% 100%, 66% 94%, 50% 100%, 34% 94%, 12% 100%, 0 95%, 2% 87%, 23% 48%);"></span>
 <span style="position:absolute;top:59px;left:21.5%;width:57%;height:78px;background:#C8D5BE;clip-path:polygon(50% 0, 77% 48%, 98% 87%, 100% 95%, 88% 100%, 66% 94%, 50% 100%, 34% 94%, 12% 100%, 0 95%, 2% 87%, 23% 48%);"></span>
 <span style="position:absolute;top:32px;left:30%;width:40%;height:64px;background:#D0DBC6;clip-path:polygon(50% 0, 77% 48%, 98% 87%, 100% 95%, 88% 100%, 66% 94%, 50% 100%, 34% 94%, 12% 100%, 0 95%, 2% 87%, 23% 48%);"></span>
-<div id="gratitude-tree-light" style="position:absolute;inset:0;clip-path:inset(43.1% 0 0 0);"><span style="position:absolute;top:163px;left:0.5%;width:99%;height:67px;background:#3F6B56;clip-path:polygon(50% 0, 77% 48%, 98% 87%, 100% 95%, 88% 100%, 66% 94%, 50% 100%, 34% 94%, 12% 100%, 0 95%, 2% 87%, 23% 48%);"></span>
-<span style="position:absolute;top:128px;left:7%;width:86%;height:75px;background:#507C62;clip-path:polygon(50% 0, 77% 48%, 98% 87%, 100% 95%, 88% 100%, 66% 94%, 50% 100%, 34% 94%, 12% 100%, 0 95%, 2% 87%, 23% 48%);"></span>
-<span style="position:absolute;top:91px;left:14%;width:72%;height:78px;background:#3F7057;clip-path:polygon(50% 0, 77% 48%, 98% 87%, 100% 95%, 88% 100%, 66% 94%, 50% 100%, 34% 94%, 12% 100%, 0 95%, 2% 87%, 23% 48%);"></span>
-<span style="position:absolute;top:59px;left:21.5%;width:57%;height:78px;background:#578668;clip-path:polygon(50% 0, 77% 48%, 98% 87%, 100% 95%, 88% 100%, 66% 94%, 50% 100%, 34% 94%, 12% 100%, 0 95%, 2% 87%, 23% 48%);"></span>
-<span style="position:absolute;top:32px;left:30%;width:40%;height:64px;background:#679572;clip-path:polygon(50% 0, 77% 48%, 98% 87%, 100% 95%, 88% 100%, 66% 94%, 50% 100%, 34% 94%, 12% 100%, 0 95%, 2% 87%, 23% 48%);"></span>
-<span style="position:absolute;left:50%;top:22%;width:8px;aspect-ratio:1;border-radius:50%;background:#FFD298;box-shadow:0 0 6px #F6CF72;transform:translate(-50%,-50%);"></span>
-<span style="position:absolute;left:44%;top:31%;width:6px;aspect-ratio:1;border-radius:50%;background:#FFF0AB;box-shadow:0 0 6px #F6CF72;transform:translate(-50%,-50%);"></span>
-<span style="position:absolute;left:56%;top:33%;width:6px;aspect-ratio:1;border-radius:50%;background:#FFF0AB;box-shadow:0 0 6px #F6CF72;transform:translate(-50%,-50%);"></span>
-<span style="position:absolute;left:36%;top:43%;width:8px;aspect-ratio:1;border-radius:50%;background:#FFF0AB;box-shadow:0 0 6px #F6CF72;transform:translate(-50%,-50%);"></span>
-<span style="position:absolute;left:50%;top:45%;width:6px;aspect-ratio:1;border-radius:50%;background:#FFD298;box-shadow:0 0 6px #F6CF72;transform:translate(-50%,-50%);"></span>
-<span style="position:absolute;left:64%;top:46%;width:6px;aspect-ratio:1;border-radius:50%;background:#FFF0AB;box-shadow:0 0 6px #F6CF72;transform:translate(-50%,-50%);"></span>
-<span style="position:absolute;left:28%;top:55%;width:8px;aspect-ratio:1;border-radius:50%;background:#FFF0AB;box-shadow:0 0 6px #F6CF72;transform:translate(-50%,-50%);"></span>
-<span style="position:absolute;left:41%;top:58%;width:6px;aspect-ratio:1;border-radius:50%;background:#FFF0AB;box-shadow:0 0 6px #F6CF72;transform:translate(-50%,-50%);"></span>
-<span style="position:absolute;left:58%;top:58%;width:6px;aspect-ratio:1;border-radius:50%;background:#FFD298;box-shadow:0 0 6px #F6CF72;transform:translate(-50%,-50%);"></span>
-<span style="position:absolute;left:72%;top:61%;width:8px;aspect-ratio:1;border-radius:50%;background:#FFF0AB;box-shadow:0 0 6px #F6CF72;transform:translate(-50%,-50%);"></span>
-<span style="position:absolute;left:18%;top:72%;width:6px;aspect-ratio:1;border-radius:50%;background:#FFF0AB;box-shadow:0 0 6px #F6CF72;transform:translate(-50%,-50%);"></span>
-<span style="position:absolute;left:32%;top:73%;width:6px;aspect-ratio:1;border-radius:50%;background:#FFF0AB;box-shadow:0 0 6px #F6CF72;transform:translate(-50%,-50%);"></span>
-<span style="position:absolute;left:47%;top:74%;width:8px;aspect-ratio:1;border-radius:50%;background:#FFD298;box-shadow:0 0 6px #F6CF72;transform:translate(-50%,-50%);"></span>
-<span style="position:absolute;left:62%;top:74%;width:6px;aspect-ratio:1;border-radius:50%;background:#FFF0AB;box-shadow:0 0 6px #F6CF72;transform:translate(-50%,-50%);"></span>
-<span style="position:absolute;left:80%;top:75%;width:6px;aspect-ratio:1;border-radius:50%;background:#FFF0AB;box-shadow:0 0 6px #F6CF72;transform:translate(-50%,-50%);"></span>
-<span style="position:absolute;left:23%;top:82%;width:8px;aspect-ratio:1;border-radius:50%;background:#FFF0AB;box-shadow:0 0 6px #F6CF72;transform:translate(-50%,-50%);"></span>
-<span style="position:absolute;left:42%;top:86%;width:6px;aspect-ratio:1;border-radius:50%;background:#FFD298;box-shadow:0 0 6px #F6CF72;transform:translate(-50%,-50%);"></span>
-<span style="position:absolute;left:59%;top:85%;width:6px;aspect-ratio:1;border-radius:50%;background:#FFF0AB;box-shadow:0 0 6px #F6CF72;transform:translate(-50%,-50%);"></span>
-<span style="position:absolute;left:76%;top:87%;width:8px;aspect-ratio:1;border-radius:50%;background:#FFF0AB;box-shadow:0 0 6px #F6CF72;transform:translate(-50%,-50%);"></span></div>
+<div id="gratitude-tree-light" style="position:absolute;inset:0;clip-path:inset(43.1% 0 0 0);"><span style="position:absolute;top:163px;left:0.5%;width:99%;height:67px;background-color:#3F6B56;clip-path:polygon(50% 0, 77% 48%, 98% 87%, 100% 95%, 88% 100%, 66% 94%, 50% 100%, 34% 94%, 12% 100%, 0 95%, 2% 87%, 23% 48%);"></span>
+<span style="position:absolute;top:128px;left:7%;width:86%;height:75px;background-color:#507C62;clip-path:polygon(50% 0, 77% 48%, 98% 87%, 100% 95%, 88% 100%, 66% 94%, 50% 100%, 34% 94%, 12% 100%, 0 95%, 2% 87%, 23% 48%);"></span>
+<span style="position:absolute;top:91px;left:14%;width:72%;height:78px;background-color:#3F7057;clip-path:polygon(50% 0, 77% 48%, 98% 87%, 100% 95%, 88% 100%, 66% 94%, 50% 100%, 34% 94%, 12% 100%, 0 95%, 2% 87%, 23% 48%);"></span>
+<span style="position:absolute;top:59px;left:21.5%;width:57%;height:78px;background-color:#578668;clip-path:polygon(50% 0, 77% 48%, 98% 87%, 100% 95%, 88% 100%, 66% 94%, 50% 100%, 34% 94%, 12% 100%, 0 95%, 2% 87%, 23% 48%);"></span>
+<span style="position:absolute;top:32px;left:30%;width:40%;height:64px;background-color:#679572;clip-path:polygon(50% 0, 77% 48%, 98% 87%, 100% 95%, 88% 100%, 66% 94%, 50% 100%, 34% 94%, 12% 100%, 0 95%, 2% 87%, 23% 48%);"></span>
+<span class="gratitude-bulb" style="position:absolute;left:50%;top:22%;width:8px;aspect-ratio:1;border-radius:50%;"></span>
+<span class="gratitude-bulb" style="position:absolute;left:44%;top:31%;width:6px;aspect-ratio:1;border-radius:50%;"></span>
+<span class="gratitude-bulb" style="position:absolute;left:56%;top:33%;width:6px;aspect-ratio:1;border-radius:50%;"></span>
+<span class="gratitude-bulb" style="position:absolute;left:36%;top:43%;width:8px;aspect-ratio:1;border-radius:50%;"></span>
+<span class="gratitude-bulb" style="position:absolute;left:50%;top:45%;width:6px;aspect-ratio:1;border-radius:50%;"></span>
+<span class="gratitude-bulb" style="position:absolute;left:64%;top:46%;width:6px;aspect-ratio:1;border-radius:50%;"></span>
+<span class="gratitude-bulb" style="position:absolute;left:28%;top:55%;width:8px;aspect-ratio:1;border-radius:50%;"></span>
+<span class="gratitude-bulb" style="position:absolute;left:41%;top:58%;width:6px;aspect-ratio:1;border-radius:50%;"></span>
+<span class="gratitude-bulb" style="position:absolute;left:58%;top:58%;width:6px;aspect-ratio:1;border-radius:50%;"></span>
+<span class="gratitude-bulb" style="position:absolute;left:72%;top:61%;width:8px;aspect-ratio:1;border-radius:50%;"></span>
+<span class="gratitude-bulb" style="position:absolute;left:18%;top:72%;width:6px;aspect-ratio:1;border-radius:50%;"></span>
+<span class="gratitude-bulb" style="position:absolute;left:32%;top:73%;width:6px;aspect-ratio:1;border-radius:50%;"></span>
+<span class="gratitude-bulb" style="position:absolute;left:47%;top:74%;width:8px;aspect-ratio:1;border-radius:50%;"></span>
+<span class="gratitude-bulb" style="position:absolute;left:62%;top:74%;width:6px;aspect-ratio:1;border-radius:50%;"></span>
+<span class="gratitude-bulb" style="position:absolute;left:80%;top:75%;width:6px;aspect-ratio:1;border-radius:50%;"></span>
+<span class="gratitude-bulb" style="position:absolute;left:23%;top:82%;width:8px;aspect-ratio:1;border-radius:50%;"></span>
+<span class="gratitude-bulb" style="position:absolute;left:42%;top:86%;width:6px;aspect-ratio:1;border-radius:50%;"></span>
+<span class="gratitude-bulb" style="position:absolute;left:59%;top:85%;width:6px;aspect-ratio:1;border-radius:50%;"></span>
+<span class="gratitude-bulb" style="position:absolute;left:76%;top:87%;width:8px;aspect-ratio:1;border-radius:50%;"></span></div>
     </div>
   </div>
 </div>
@@ -97,9 +204,11 @@
     const progress = node('gratitude-progress');
     const star = node('gratitude-star');
     const treeLight = node('gratitude-tree-light');
+    const treeArt = node('gratitude-tree-art');
     const statusLine = node('gratitude-status');
     const presets = [...document.querySelectorAll('[data-stage]')];
-    const endpoint = location.protocol === 'file:' ? '' : document.querySelector('meta[name="gratitude-data-url"]').content.trim();
+    const previewMode = location.protocol === 'file:' || new URLSearchParams(location.search).get('preview') === '1';
+    const endpoint = previewMode ? '' : document.querySelector('meta[name="gratitude-data-url"]').content.trim();
     const number = new Intl.NumberFormat('ko-KR');
     const percent = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 1 });
     let previousComplete = endpoint ? null : false;
@@ -116,7 +225,10 @@
       node('gratitude-breakdown').textContent = `감사카드 ${number.format(cardCount)}건 · 감사일기 ${number.format(diaryCount)}건`;
       progress.setAttribute('aria-valuemax', goal);
       progress.setAttribute('aria-valuenow', progressValue);
-      treeLight.style.clipPath = `inset(${(ratio === 0 ? 100 : 93 - 81 * ratio)}% 0 0 0)`;
+      const lightLine = (ratio === 0 ? 100 : 93 - 81 * ratio) + '%';
+      treeArt.style.setProperty('--light-line', lightLine);
+      treeArt.style.setProperty('--light-strength', String(Math.sqrt(ratio) * .92));
+      treeLight.style.clipPath = 'inset(' + lightLine + ' 0 0 0)';
       star.dataset.lit = String(isComplete);
       if (!isComplete || previousComplete === null) star.dataset.ring = 'false';
       if (isComplete && previousComplete === false) star.dataset.ring = 'true';
